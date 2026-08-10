@@ -271,7 +271,7 @@ For issues, questions, or feature requests:
 
 - 📧 Email: rameshdhayal786@gmail.com
 - 💼 LinkedIn: [linkedin.com/in/ramesh-dhayal-199a3811a](https://linkedin.com/in/ramesh-dhayal-199a3811a)
-- 🐙 GitHub: [@ramesh-dhayal](https://github.com/rameshdhayal7)
+- 🐙 GitHub: [@rameshdhayal7](https://github.com/rameshdhayal7)
 
 ## Changelog
 
