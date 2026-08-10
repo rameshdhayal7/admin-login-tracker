@@ -1,0 +1,25 @@
+{
+  "__author_metadata__": {
+    "name": "Ramesh Dhayal",
+    "email": "rameshdhayal786@gmail.com"
+  },
+  "ramesh_admin_login_history": {
+    "column": {
+      "id": true,
+      "username": true,
+      "ip_address": true,
+      "user_agent": true,
+      "status": true,
+      "failure_reason": true,
+      "login_time": true
+    },
+    "index": {
+      "IDX_USERNAME": true,
+      "IDX_STATUS": true,
+      "IDX_LOGIN_TIME": true
+    },
+    "constraint": {
+      "PRIMARY": true
+    }
+  }
+}

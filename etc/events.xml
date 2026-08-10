@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<!--
+Author: Ramesh Dhayal
+Email: rameshdhayal786@gmail.com
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Event/etc/events.xsd">
+    <event name="backend_auth_user_login_success">
+        <observer name="ramesh_admin_login_history_success" 
+                  instance="Ramesh\AdminLoginHistory\Observer\LogAdminLoginSuccess" />
+    </event>
+    <event name="backend_auth_user_login_failed">
+        <observer name="ramesh_admin_login_history_failed" 
+                  instance="Ramesh\AdminLoginHistory\Observer\LogAdminLoginFailed" />
+    </event>
+</config>

@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<!--
+Author: Ramesh Dhayal
+Email: rameshdhayal786@gmail.com
+-->
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="ramesh_admin_login_history" resource="default">
+        <column xsi:type="int" name="id" padding="10" unsigned="true" nullable="false" identity="true" comment="Login History ID"/>
+        <column xsi:type="varchar" name="username" nullable="false" length="255" comment="Admin Username"/>
+        <column xsi:type="varchar" name="ip_address" nullable="true" length="45" comment="Client IP Address"/>
+        <column xsi:type="varchar" name="user_agent" nullable="true" length="500" comment="Browser User Agent"/>
+        <column xsi:type="varchar" name="status" nullable="false" length="20" comment="Login Status (success/failed)"/>
+        <column xsi:type="text" name="failure_reason" nullable="true" comment="Reason for failed login"/>
+        <column xsi:type="timestamp" name="login_time" nullable="false" default="CURRENT_TIMESTAMP" on_update="false" comment="Login Timestamp"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="id"/>
+        </constraint>
+        <index referenceId="IDX_USERNAME" indexType="btree">
+            <column name="username"/>
+        </index>
+        <index referenceId="IDX_STATUS" indexType="btree">
+            <column name="status"/>
+        </index>
+        <index referenceId="IDX_LOGIN_TIME" indexType="btree">
+            <column name="login_time"/>
+        </index>
+    </table>
+</schema>

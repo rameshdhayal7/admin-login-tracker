@@ -1,0 +1,26 @@
+{
+  "name": "ramesh/admin-login-history",
+  "description": "Magento 2 Admin Login History Module - Track all admin login attempts with IP, user agent, timestamp, and status",
+  "type": "magento2-module",
+  "version": "1.0.0",
+  "license": "MIT",
+  "authors": [
+    {
+      "name": "Ramesh Dhayal",
+      "email": "rameshdhayal786@gmail.com",
+      "homepage": "https://github.com/ramesh-dhayal"
+    }
+  ],
+  "require": {
+    "php": ">=7.4",
+    "magento/framework": ">=102.0.0|>=103.0.0"
+  },
+  "autoload": {
+    "files": [
+      "registration.php"
+    ],
+    "psr-4": {
+      "Ramesh\\AdminLoginHistory\\": ""
+    }
+  }
+}

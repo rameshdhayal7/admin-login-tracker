@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<!--
+Author: Ramesh Dhayal
+Email: rameshdhayal786@gmail.com
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:App/etc/routes.xsd">
+    <router id="admin">
+        <route id="ramesh_admin_login_history" frontName="ramesh_admin_login_history">
+            <module name="Ramesh_AdminLoginHistory"/>
+        </route>
+    </router>
+</config>

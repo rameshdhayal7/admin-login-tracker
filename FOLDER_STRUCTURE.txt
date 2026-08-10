@@ -1,0 +1,279 @@
+Author: Ramesh Dhayal
+Email: rameshdhayal786@gmail.com
+
+================================================================================
+MAGENTO 2 ADMIN LOGIN HISTORY MODULE - COMPLETE FOLDER STRUCTURE
+================================================================================
+
+This folder contains a complete, ready-to-use Magento 2 module.
+
+📦 TO INSTALL THIS MODULE:
+
+1. Copy this entire folder to your Magento:
+   cp -r Ramesh_AdminLoginHistory_Complete_Module /path/to/magento/app/code/Ramesh/AdminLoginHistory
+
+2. Run setup commands:
+   cd /path/to/magento
+   php bin/magento module:enable Ramesh_AdminLoginHistory
+   php bin/magento setup:upgrade
+   php bin/magento cache:clean
+
+3. Access in admin:
+   System → Other Settings → Login History
+
+================================================================================
+FOLDER STRUCTURE & FILE PURPOSES
+================================================================================
+
+Ramesh_AdminLoginHistory_Complete_Module/
+│
+├── 📁 Block/
+│   └── 📁 Adminhtml/
+│       ├── LoginHistory.php                    (Page container)
+│       └── 📁 LoginHistory/
+│           └── Grid.php                        (Admin grid UI with filters)
+│
+├── 📁 Console/
+│   └── 📁 Command/
+│       └── ViewLoginHistory.php                (CLI: php bin/magento admin:login-history:view)
+│
+├── 📁 Controller/
+│   └── 📁 Adminhtml/
+│       └── 📁 LoginHistory/
+│           ├── Index.php                       (Display grid page)
+│           └── Grid.php                        (AJAX refresh for filters)
+│
+├── 📁 Model/
+│   ├── LoginHistory.php                        (Single login record model)
+│   ├── LoginHistoryRepository.php              (API for accessing data)
+│   └── 📁 ResourceModel/
+│       ├── LoginHistory.php                    (Database connection)
+│       └── 📁 LoginHistory/
+│           └── Collection.php                  (Query builder)
+│
+├── 📁 Observer/
+│   ├── LogAdminLoginSuccess.php                (Logs successful logins)
+│   └── LogAdminLoginFailed.php                 (Logs failed logins)
+│
+├── 📁 etc/
+│   ├── module.xml                              (Module declaration & version)
+│   ├── events.xml                              (Event observer registration)
+│   ├── di.xml                                  (Dependency injection)
+│   ├── db_schema.xml                           (Database table definition)
+│   ├── db_schema_whitelist.json                (Schema changes whitelist)
+│   └── 📁 adminhtml/
+│       ├── menu.xml                            (Admin menu: System → Login History)
+│       └── acl.xml                             (Admin permissions)
+│
+├── 📁 i18n/
+│   └── en_US.csv                               (English language strings)
+│
+├── 📁 view/
+│   └── 📁 adminhtml/
+│       └── 📁 layout/
+│           └── ramesh_admin_login_history_index_index.xml  (Page layout)
+│
+├── 📁 DOCUMENTATION/                           (Read these files!)
+│   ├── README.md                               (Main documentation - START HERE)
+│   ├── QUICKSTART.md                           (Quick start guide)
+│   ├── INSTALLATION.md                         (Detailed setup)
+│   ├── API.md                                  (Developer API reference)
+│   ├── GITHUB_SETUP.md                         (Push to GitHub)
+│   ├── CHANGELOG.md                            (Version history)
+│   ├── CONTRIBUTING.md                         (Contribution guide)
+│   ├── FILES.md                                (File structure explanation)
+│   └── LICENSE.md                              (MIT License)
+│
+├── 📄 registration.php                         (Module bootstrap - required)
+├── 📄 composer.json                            (Package metadata)
+├── 📄 .gitignore                               (Git configuration)
+│
+└── 📋 FOLDER_STRUCTURE.txt                     (This file)
+
+================================================================================
+QUICK INSTALLATION
+================================================================================
+
+# Step 1: Copy folder to Magento
+cp -r Ramesh_AdminLoginHistory_Complete_Module /path/to/magento/app/code/Ramesh/AdminLoginHistory
+
+# Step 2: Enable module
+cd /path/to/magento
+php bin/magento module:enable Ramesh_AdminLoginHistory
+
+# Step 3: Upgrade database
+php bin/magento setup:upgrade
+
+# Step 4: Clear cache
+php bin/magento cache:clean
+
+# Step 5: Access in admin
+# Go to: System → Other Settings → Login History
+
+================================================================================
+WHAT EACH FOLDER CONTAINS
+================================================================================
+
+Block/               → Admin panel UI (grids, forms, blocks)
+                     └─ Creates the visual interface in admin
+
+Console/Command/     → Command line commands
+                     └─ Allows: php bin/magento admin:login-history:view
+
+Controller/          → Request handlers for admin panel
+                     ├─ Index.php: Shows the grid
+                     └─ Grid.php: Handles filtering
+
+Model/               → Data & business logic
+                     ├─ LoginHistory.php: Single record
+                     ├─ Repository: API for accessing data
+                     └─ ResourceModel: Database operations
+
+Observer/            → Event listeners
+                     ├─ LogAdminLoginSuccess: Triggered on successful login
+                     └─ LogAdminLoginFailed: Triggered on failed login
+
+etc/                 → Configuration (XML files)
+                     ├─ module.xml: Module info
+                     ├─ events.xml: Event registration
+                     ├─ di.xml: Dependency injection
+                     ├─ db_schema.xml: Database table
+                     └─ adminhtml/: Admin-specific config
+
+i18n/                → Translations (en_US.csv for English)
+
+view/                → Page layouts and templates
+
+DOCUMENTATION/       → All documentation files
+
+================================================================================
+DATABASE INFORMATION
+================================================================================
+
+Table Name:    ramesh_admin_login_history
+
+Columns:
+  - id                  (Primary Key)
+  - username            (Admin username)
+  - ip_address          (Client IP)
+  - user_agent          (Browser info)
+  - status              (success/failed)
+  - failure_reason      (Why login failed)
+  - login_time          (Timestamp)
+
+Indexes:
+  - IDX_USERNAME        (Fast lookup by username)
+  - IDX_STATUS          (Fast lookup by status)
+  - IDX_LOGIN_TIME      (Fast lookup by time)
+
+================================================================================
+FEATURES
+================================================================================
+
+✅ Track ALL admin logins (success & failed)
+✅ Admin grid with filtering:
+   - By username
+   - By status (success/failed)
+   - By date range
+✅ IP detection (CloudFlare & proxy support)
+✅ User agent logging (browser/device info)
+✅ CLI command: php bin/magento admin:login-history:view
+✅ Brute-force detection ready
+✅ Extensible API for custom code
+✅ ACL permissions (only authorized users)
+✅ Zero external dependencies
+✅ Production-ready
+
+================================================================================
+HOW TO USE AFTER INSTALLATION
+================================================================================
+
+1. VIEW IN ADMIN PANEL:
+   Admin Dashboard → System → Other Settings → Login History
+
+2. VIEW VIA CLI:
+   php bin/magento admin:login-history:view
+
+3. FILTER IN GRID:
+   Click on column headers to sort
+   Use filter inputs to search by username/status/date
+
+4. QUERY DATABASE:
+   mysql> SELECT * FROM ramesh_admin_login_history ORDER BY login_time DESC;
+
+5. USE API IN CODE:
+   $repository = ObjectManager::getInstance()
+       ->get(\Ramesh\AdminLoginHistory\Model\LoginHistoryRepository::class);
+   
+   $failedAttempts = $repository->getFailedAttemptsForUser('admin', 30);
+   if ($failedAttempts > 5) {
+       // Handle brute-force
+   }
+
+================================================================================
+FILE PURPOSES AT A GLANCE
+================================================================================
+
+Core Functionality:
+  Observer/LogAdminLoginSuccess.php  → Captures successful logins
+  Observer/LogAdminLoginFailed.php   → Captures failed logins
+  Model/LoginHistory.php             → Represents a login record
+  Model/ResourceModel/LoginHistory.php → Database operations
+
+Data Access:
+  Model/LoginHistoryRepository.php   → API for queries
+  Model/ResourceModel/LoginHistory/Collection.php → Build queries
+
+Admin Interface:
+  Block/Adminhtml/LoginHistory/Grid.php → Shows the grid
+  Controller/Adminhtml/LoginHistory/Index.php → Displays page
+  etc/adminhtml/menu.xml → Adds menu item
+  etc/adminhtml/acl.xml → Sets permissions
+
+Configuration:
+  etc/module.xml       → Module info
+  etc/events.xml       → Event hooks
+  etc/di.xml          → Dependency injection
+  etc/db_schema.xml   → Database table
+
+Supporting:
+  registration.php     → Module registration
+  composer.json        → Package info
+  i18n/en_US.csv      → Translations
+  Console/Command/ViewLoginHistory.php → CLI command
+
+================================================================================
+TROUBLESHOOTING
+================================================================================
+
+Q: Module not showing in admin?
+A: Run: php bin/magento cache:clean
+
+Q: "Permission Denied" error?
+A: Check user role has "View Admin Login History" permission
+   Go to: System → Permissions → User Roles
+
+Q: Grid empty but logins should exist?
+A: Make sure module is enabled:
+   php bin/magento module:status Ramesh_AdminLoginHistory
+
+Q: How to view via database?
+A: mysql> SELECT username, status, login_time FROM ramesh_admin_login_history 
+          ORDER BY login_time DESC LIMIT 20;
+
+For more help, read DOCUMENTATION/README.md
+
+================================================================================
+NEXT STEPS
+================================================================================
+
+1. Read DOCUMENTATION/README.md for full info
+2. Review DOCUMENTATION/QUICKSTART.md for common tasks
+3. Check DOCUMENTATION/API.md if using in custom code
+4. Follow DOCUMENTATION/GITHUB_SETUP.md to push to GitHub
+
+================================================================================
+
+📧 Support: rameshdhayal786@gmail.com
+🐙 GitHub: https://github.com/ramesh-dhayal
+💼 LinkedIn: https://linkedin.com/in/ramesh-dhayal-199a3811a

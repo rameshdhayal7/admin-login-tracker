@@ -1,0 +1,34 @@
+<?xml version="1.0"?>
+<!--
+Author: Ramesh Dhayal
+Email: rameshdhayal786@gmail.com
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+
+    <!-- Grid data provider configuration -->
+    <virtualType name="Ramesh\AdminLoginHistory\Model\ResourceModel\LoginHistory\Grid\Collection" type="Magento\Framework\View\Element\UiComponent\DataProvider\SearchResult">
+        <arguments>
+            <argument name="mainTable" xsi:type="string">ramesh_admin_login_history</argument>
+            <argument name="resourceModel" xsi:type="string">Ramesh\AdminLoginHistory\Model\ResourceModel\LoginHistory</argument>
+        </arguments>
+    </virtualType>
+
+    <type name="Magento\Framework\View\Element\UiComponent\DataProvider\CollectionFactory">
+        <arguments>
+            <argument name="collections" xsi:type="array">
+                <item name="ramesh_admin_login_history_listing_data_source" xsi:type="string">Ramesh\AdminLoginHistory\Model\ResourceModel\LoginHistory\Grid\Collection</item>
+            </argument>
+        </arguments>
+    </type>
+
+    <!-- Console Commands -->
+    <type name="Magento\Framework\Console\CommandList">
+        <arguments>
+            <argument name="commands" xsi:type="array">
+                <item name="admin_login_history_view" xsi:type="object">Ramesh\AdminLoginHistory\Console\Command\ViewLoginHistory</item>
+            </argument>
+        </arguments>
+    </type>
+
+</config>

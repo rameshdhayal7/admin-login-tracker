@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<!--
+Author: Ramesh Dhayal
+Email: rameshdhayal786@gmail.com
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Authorization/etc/acl.xsd">
+    <acl>
+        <resources>
+            <resource id="Magento_Backend::admin">
+                <resource id="Magento_Backend::system">
+                    <resource id="Magento_Backend::system_other_settings">
+                        <resource id="Ramesh_AdminLoginHistory::login_history_view" title="View Admin Login History"/>
+                    </resource>
+                </resource>
+            </resource>
+        </resources>
+    </acl>
+</config>
