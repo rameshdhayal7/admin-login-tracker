@@ -73,17 +73,7 @@ Ramesh_AdminLoginHistory_Complete_Module/
 │       └── 📁 layout/
 │           └── ramesh_admin_login_history_index_index.xml  (Page layout)
 │
-├── 📁 DOCUMENTATION/                           (Read these files!)
-│   ├── README.md                               (Main documentation - START HERE)
-│   ├── QUICKSTART.md                           (Quick start guide)
-│   ├── INSTALLATION.md                         (Detailed setup)
-│   ├── API.md                                  (Developer API reference)
-│   ├── GITHUB_SETUP.md                         (Push to GitHub)
-│   ├── CHANGELOG.md                            (Version history)
-│   ├── CONTRIBUTING.md                         (Contribution guide)
-│   ├── FILES.md                                (File structure explanation)
-│   └── LICENSE.md                              (MIT License)
-│
+
 ├── 📄 registration.php                         (Module bootstrap - required)
 ├── 📄 composer.json                            (Package metadata)
 ├── 📄 .gitignore                               (Git configuration)
@@ -144,7 +134,6 @@ i18n/                → Translations (en_US.csv for English)
 
 view/                → Page layouts and templates
 
-DOCUMENTATION/       → All documentation files
 
 ================================================================================
 DATABASE INFORMATION
@@ -263,14 +252,7 @@ A: mysql> SELECT username, status, login_time FROM ramesh_admin_login_history
 
 For more help, read DOCUMENTATION/README.md
 
-================================================================================
-NEXT STEPS
-================================================================================
 
-1. Read DOCUMENTATION/README.md for full info
-2. Review DOCUMENTATION/QUICKSTART.md for common tasks
-3. Check DOCUMENTATION/API.md if using in custom code
-4. Follow DOCUMENTATION/GITHUB_SETUP.md to push to GitHub
 
 ================================================================================
 
